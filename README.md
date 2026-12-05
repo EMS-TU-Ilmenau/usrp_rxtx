@@ -161,7 +161,7 @@ If `[mqtt] host` is set to a non-default value, `usrp_rxtx` connects to the conf
     "rx_seconds": 3600.0,
     "tx_seconds": null,
     "wr_seconds": 60.0,
-    "wr_backlog": 1048576,
+    "wr_queue": 1048576,
     "wr_free": 4398046511104
 }
 ```
@@ -172,7 +172,7 @@ If `[mqtt] host` is set to a non-default value, `usrp_rxtx` connects to the conf
 | `rx_seconds` | float / null   | Duration of uninterrupted Rx streaming in seconds; `null` if Rx is disabled         |
 | `tx_seconds` | float / null   | Duration of uninterrupted Tx streaming in seconds; `null` if Tx is disabled         |
 | `wr_seconds` | float / null   | Duration of the current recording in seconds; `null` if no recording is in progress |
-| `wr_backlog` | integer        | Unwritten samples currently buffered in the circular buffer (bytes)                 |
+| `wr_queue`   | integer        | Unwritten samples currently buffered in the circular buffer (bytes)                 |
 | `wr_free`    | integer        | Remaining free space on the recording filesystem (bytes)                            |
 
 Raw 16-bit IQ samples can optionally be published on a separate topic for remote real-time visualization (`[mqtt] pub_samples`).

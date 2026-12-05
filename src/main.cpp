@@ -390,7 +390,7 @@ try {
                 wr ? wr->is_running() ? Json::json_t{wr->get_wr_seconds()}
                                       : Json::json_t{"FAILED"}
                    : Json::Null{};
-            Json::json_t wr_backlog =
+            Json::json_t wr_queue =
                 wr ? Json::json_t{wr->get_backlog_bytes()}
                    : Json::Null{};
             Json::json_t wr_free =
@@ -403,7 +403,7 @@ try {
                 { "rx_seconds", rx_seconds },
                 { "tx_seconds", tx_seconds },
                 { "wr_seconds", wr_seconds },
-                { "wr_backlog", wr_backlog },
+                { "wr_queue", wr_queue },
                 { "wr_free", wr_free }
             }};
             mqtt->publish("", status.dumps());
